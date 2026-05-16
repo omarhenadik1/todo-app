@@ -5,26 +5,19 @@
 }
 
 body {
-  font-family: Arial, sans-serif;
+  font-family: Arial;
   background: #f4f4f4;
-  min-height: 100vh;
-
   display: flex;
   justify-content: center;
   align-items: center;
+  min-height: 100vh;
 }
 
 .container {
-  width: 90%;
-  max-width: 500px;
-
-  background: white;
-
+  width: 600px;
+  background: rgb(234, 232, 232);
   padding: 20px;
-
   border-radius: 10px;
-
-  box-shadow: 0 0 10px rgba(0,0,0,0.1);
 }
 
 h1 {
@@ -39,73 +32,12 @@ h1 {
 
 .todo-input input {
   flex: 1;
-
   padding: 10px;
-
-  border: 1px solid #ccc;
-
-  border-radius: 5px;
 }
 
 .todo-input button {
-  padding: 10px 15px;
-
-  border: none;
-
-  background: black;
-  color: white;
-
-  border-radius: 5px;
-
+  padding: 10px;
   cursor: pointer;
-}
-
-#taskList {
-    list-style: none;
-    margin-top: 20px;
-}
-
-#taskList li {
-  background-color: #d9d8d8;
-  padding: 12px;
-  border-radius: 5px;
-  margin-bottom: 10px;
-
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.task-text {
-  flex: 1;
-}
-
-.task-text {
-  cursor: pointer;
-}
-
-.task-text:hover::after {
-  content: " ✔ Done";
-  color: white;
-  margin-left: 10px;
-  font-size: 12px;
-}
-
-.delete-btn {
-  background: crimson;
-  color: white;
-  border: none;
-  padding: 6px 10px;
-  cursor: pointer;
-  border-radius: 5px;
-}
-
-#taskList li.completed {
-  background-color: #28a745;
-  color: white;
-  opacity: 1;
-
-  transition: 0.3s;
 }
 
 .filters {
@@ -118,12 +50,59 @@ h1 {
   background: #007bff;
   color: white;
   border: none;
-  padding: 8px 12px;
+  padding: 8px 10px;
   border-radius: 5px;
   cursor: pointer;
-  transition: 0.2s;
 }
 
-.filters button:hover {
-  background: #0056b3;
+#taskList {
+  list-style: none;
+  margin-top: 20px;
+}
+
+#taskList li {
+  background: #ddd;
+  margin-bottom: 10px;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+#taskList li:hover {
+  transform: scale(1.02);
+}
+
+.task-text {
+  cursor: pointer;
+  flex: 1;
+}
+
+.actions {
+  display: flex;
+  gap: 5px;
+}
+
+.delete-btn {
+  background: crimson;
+  color: white;
+  border: none;
+  padding: 5px 8px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.edit-btn {
+  background: #ffc107;
+  border: none;
+  padding: 5px 8px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.completed {
+  background: #28a745 !important;
+  color: white;
 }

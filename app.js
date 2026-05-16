@@ -14,7 +14,9 @@ addTaskBtn.addEventListener("click", function () {
     return;
   }
 
-  createTask(taskText, false);
+  const li = createTaskElement(taskText, false);
+
+  taskList.appendChild(li);
 
   saveTasks();
 
@@ -29,17 +31,21 @@ taskInput.addEventListener("keydown", function (event) {
   }
 });
 
-// CREATE TASK FUNCTION
-function createTask(text, completed) {
+// CREATE TASK
+function createTaskElement(text, completed) {
 
   const li = document.createElement("li");
 
   li.innerHTML = `
     <span class="task-text">${text}</span>
-    <button class="delete-btn">Delete</button>
+    <div class="actions">
+      <button class="edit-btn">Edit</button>
+      <button class="delete-btn">Delete</button>
+    </div>
   `;
 
   const deleteBtn = li.querySelector(".delete-btn");
+  const editBtn = li.querySelector(".edit-btn");
   const taskSpan = li.querySelector(".task-text");
 
   // DELETE
@@ -48,7 +54,19 @@ function createTask(text, completed) {
     saveTasks();
   });
 
-  // COMPLETE TOGGLE
+  // EDIT
+  editBtn.addEventListener("click", function () {
+
+    const newText = prompt("Edit task:", taskSpan.textContent);
+
+    if (newText !== null && newText.trim() !== "") {
+      taskSpan.textContent = newText;
+      saveTasks();
+    }
+
+  });
+
+  // COMPLETE
   taskSpan.addEventListener("click", function () {
     li.classList.toggle("completed");
     saveTasks();
@@ -58,7 +76,7 @@ function createTask(text, completed) {
     li.classList.add("completed");
   }
 
-  taskList.appendChild(li);
+  return li;
 }
 
 // SAVE
@@ -85,7 +103,8 @@ function loadTasks() {
   const savedTasks = JSON.parse(localStorage.getItem("tasks")) || [];
 
   savedTasks.forEach(task => {
-    createTask(task.text, task.completed);
+    const li = createTaskElement(task.text, task.completed);
+    taskList.appendChild(li);
   });
 
 }
